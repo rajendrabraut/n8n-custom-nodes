@@ -1,0 +1,31 @@
+{
+  "name": "n8n-nodes-rajendrabraut",
+  "version": "0.1.0",
+  "description": "Custom n8n community nodes by rajendrabraut",
+  "keywords": ["n8n-community-node-package"],
+  "license": "MIT",
+  "author": { "name": "Rajendra Raut" },
+  "repository": { "type": "git", "url": "https://github.com/rajendrabraut/n8n-custom-nodes.git" },
+  "engines": { "node": ">=20" },
+  "main": "index.js",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc && node scripts/copy-assets.mjs",
+    "dev": "tsc --watch",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": ["dist/credentials/HttpBinExampleApi.credentials.js"],
+    "nodes": ["dist/nodes/HttpBinExample/HttpBinExample.node.js"]
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.0",
+    "n8n-workflow": "^3.7.3",
+    "typescript": "^5.9.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
